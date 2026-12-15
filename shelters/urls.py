@@ -34,4 +34,8 @@ path(
 ),
 path("shelter/<int:pk>/simulation/create/", views.create_simulation, name="create_simulation"),
 path("simulation/<int:pk>/", views.simulation_detail, name="simulation_detail"),
+path("survivor/<int:pk>/edit/", views.edit_survivor, name="edit_survivor"),
+path("survivor/<int:pk>/delete/", views.delete_survivor, name="delete_survivor"),
+path("resource/<int:pk>/edit/", views.edit_resource, name="edit_resource"),
+path("resource/<int:pk>/delete/", views.delete_resource, name="delete_resource"),
 ]

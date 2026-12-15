@@ -16,6 +16,7 @@ def calculate_consumption(shelter):
         daily = resource.daily_consumption * total_factor
 
         resources.append({
+            "id": resource.pk,
             "name": resource.name,
             "quantity": float(resource.quantity),
             "unit": resource.unit,

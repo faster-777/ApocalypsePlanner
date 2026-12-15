@@ -3,6 +3,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
+from .models import Survivor, Resource
 
 from .forms import (
     RegisterForm,
@@ -264,3 +265,71 @@ def simulation_detail(request, pk):
             "events": simulation.events.order_by("day"),
         },
     )
+@login_required
+def edit_survivor(request, pk):
+    survivor = get_object_or_404(
+        Survivor, pk=pk, shelter__owner=request.user
+    )
+
+    form = SurvivorForm(
+        request.POST if request.method == "POST" else None,
+        instance=survivor,
+    )
+
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        return redirect("shelter_detail", pk=survivor.shelter_id)
+
+    return render(request, "shelters/item_form.html", {
+        "form": form,
+        "title": "Редактирование выжившего",
+        "shelter": survivor.shelter,
+    })
+
+
+@login_required
+def delete_survivor(request, pk):
+    survivor = get_object_or_404(
+        Survivor, pk=pk, shelter__owner=request.user
+    )
+    shelter_id = survivor.shelter_id
+
+    if request.method == "POST":
+        survivor.delete()
+
+    return redirect("shelter_detail", pk=shelter_id)
+
+
+@login_required
+def edit_resource(request, pk):
+    resource = get_object_or_404(
+        Resource, pk=pk, shelter__owner=request.user
+    )
+
+    form = ResourceForm(
+        request.POST if request.method == "POST" else None,
+        instance=resource,
+    )
+
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        return redirect("shelter_detail", pk=resource.shelter_id)
+
+    return render(request, "shelters/item_form.html", {
+        "form": form,
+        "title": "Редактирование ресурса",
+        "shelter": resource.shelter,
+    })
+
+
+@login_required
+def delete_resource(request, pk):
+    resource = get_object_or_404(
+        Resource, pk=pk, shelter__owner=request.user
+    )
+    shelter_id = resource.shelter_id
+
+    if request.method == "POST":
+        resource.delete()
+
+    return redirect("shelter_detail", pk=shelter_id)
