@@ -1,0 +1,17 @@
+digraph ER {
+ graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.65, pad=.2];
+ node [shape=record, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#f1f5f2", color="#53695b"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#53695b", dir=none];
+ User [label="{User (Django)|PK id\lusername\lpassword\l}"];
+ Shelter [label="{Shelter|PK id\lFK owner_id\lname\ldescription\lcapacity\lcreated_at\l}"];
+ Survivor [label="{Survivor|PK id\lFK shelter_id\lname\lprofession\lconsumption_factor\l}"];
+ Resource [label="{Resource|PK id\lFK shelter_id\lname\lquantity\lunit\ldaily_consumption\l}"];
+ Simulation [label="{Simulation|PK id\lFK shelter_id\lname\ldays\lcreated_at\linitial_data\lresults\l}"];
+ Event [label="{Event|PK id\lFK simulation_id\levent_type\lday\limpact\l}"];
+ User -> Shelter [taillabel="1", headlabel="0..*"];
+ Shelter -> Survivor [taillabel="1", headlabel="0..*"];
+ Shelter -> Resource [taillabel="1", headlabel="0..*"];
+ Shelter -> Simulation [taillabel="1", headlabel="0..*"];
+ Simulation -> Event [taillabel="1", headlabel="0..*"];
+ {rank=same; Survivor; Resource; Simulation;}
+}
