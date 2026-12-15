@@ -55,7 +55,15 @@ class ResourceForm(forms.ModelForm):
             "unit": "Единица измерения",
             "daily_consumption": "Суточный расход на человека",
         }
+    def clean_name(self):
+        name = self.cleaned_data["name"].strip()
 
+        if name.lower() == "day":
+            raise forms.ValidationError(
+                "Это название зарезервировано системой."
+            )
+
+        return name
     def clean_quantity(self):
         quantity = self.cleaned_data["quantity"]
         if quantity < 0:
