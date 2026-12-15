@@ -21,5 +21,19 @@
     <p class="status">
         Статус терминала: готов к работе.
     </p>
+    {% if user.is_authenticated %}
+    <p>
+        <a href="{% url 'dashboard' %}">Личный кабинет</a>
+    </p>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Выйти</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}">Войти</a>
+    |
+    <a href="{% url 'register' %}">Регистрация</a>
+{% endif %}
 </div>
 {% endblock %}

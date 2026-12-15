@@ -1,0 +1,20 @@
+{% extends "shelters/base.html" %}
+
+{% block content %}
+<div class="panel">
+    <h1>{{ title }}</h1>
+    <p>Убежище: {{ shelter.name }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <p>
+        <a href="{% url 'shelter_detail' shelter.pk %}">
+            Назад к убежищу
+        </a>
+    </p>
+</div>
+{% endblock %}

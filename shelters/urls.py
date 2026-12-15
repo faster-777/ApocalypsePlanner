@@ -19,4 +19,17 @@ urlpatterns = [
         auth_views.LogoutView.as_view(),
         name="logout",
     ),
+    path("dashboard/", views.dashboard, name="dashboard"),
+    path("shelter/create/", views.shelter_create, name="shelter_create"),
+    path("shelter/<int:pk>/", views.shelter_detail, name="shelter_detail"),
+path(
+    "shelter/<int:pk>/survivor/add/",
+    views.add_survivor,
+    name="add_survivor",
+),
+path(
+    "shelter/<int:pk>/resource/add/",
+    views.add_resource,
+    name="add_resource",
+),
 ]

@@ -1,0 +1,63 @@
+{% extends "shelters/base.html" %}
+
+{% block content %}
+<div class="panel">
+    <div class="status">[ ИНФОРМАЦИЯ ОБ УБЕЖИЩЕ ]</div>
+
+    <h1>{{ shelter.name }}</h1>
+    <p>{{ shelter.description }}</p>
+    <p>Вместимость: {{ shelter.capacity }}</p>
+
+    <h2>Выжившие</h2>
+
+    {% for survivor in survivors %}
+        <p>
+            {{ survivor.name }} — {{ survivor.profession }}
+            ({{ survivor.consumption_factor }})
+        </p>
+    {% empty %}
+        <p>Нет выживших.</p>
+    {% endfor %}
+
+    <h2>Состояние запасов</h2>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Ресурс</th>
+                <th>Запас</th>
+                <th>Расход в сутки</th>
+                <th>Осталось дней</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for resource in resources %}
+            <tr>
+                <td>{{ resource.name }}</td>
+                <td>{{ resource.quantity }} {{ resource.unit }}</td>
+                <td>{{ resource.daily_consumption|floatformat:2 }}</td>
+                <td>{{ resource.days_left|default_if_none:"—" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">Ресурсы отсутствуют.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'dashboard' %}">Назад</a>
+    <p>
+    <a href="{% url 'add_survivor' shelter.pk %}">
+        + Добавить выжившего
+    </a>
+</p>
+
+<p>
+    <a href="{% url 'add_resource' shelter.pk %}">
+        + Добавить ресурс
+    </a>
+</p>
+</div>
+{% endblock %}
