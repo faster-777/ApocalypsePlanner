@@ -1,0 +1,58 @@
+{% extends "shelters/base.html" %}
+
+{% block content %}
+<div class="panel">
+    <div class="status">[ АНАЛИЗ ВЫЖИВАЕМОСТИ ]</div>
+
+    <h1>{{ simulation.name }}</h1>
+
+    <p>Убежище: {{ simulation.shelter.name }}</p>
+    <p>Период прогнозирования: {{ simulation.days }} дней</p>
+
+    <h2>Динамика запасов</h2>
+
+    {% if graph %}
+        {{ graph|safe }}
+    {% else %}
+        <p>Нет ресурсов для анализа.</p>
+    {% endif %}
+
+    <h2>Прогноз дефицита</h2>
+
+    {% for item in shortages %}
+        <p style="color: #e8a15b;">
+            {{ item.name }} — исчерпание на {{ item.day }}-й день.
+        </p>
+    {% empty %}
+        <p>Дефицит ресурсов не обнаружен.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h2>Чрезвычайные события</h2>
+
+    {% for event in events %}
+        <p>
+            День {{ event.day }} —
+            {{ event.get_event_type_display }}
+            ({{ event.impact }})
+        </p>
+    {% empty %}
+        <p>События отсутствуют.</p>
+    {% endfor %}
+
+    <h2>Добавить событие</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Добавить и пересчитать</button>
+    </form>
+
+    <p>
+        <a href="{% url 'shelter_detail' simulation.shelter.pk %}">
+            Вернуться в убежище
+        </a>
+    </p>
+</div>
+{% endblock %}

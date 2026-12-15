@@ -32,4 +32,6 @@ path(
     views.add_resource,
     name="add_resource",
 ),
+path("shelter/<int:pk>/simulation/create/", views.create_simulation, name="create_simulation"),
+path("simulation/<int:pk>/", views.simulation_detail, name="simulation_detail"),
 ]

@@ -59,5 +59,25 @@
         + Добавить ресурс
     </a>
 </p>
+    <hr>
+
+<h2>Симуляции выживания</h2>
+
+<p>
+    <a href="{% url 'create_simulation' shelter.pk %}">
+        + Создать симуляцию
+    </a>
+</p>
+
+{% for simulation in simulations %}
+    <p>
+        <a href="{% url 'simulation_detail' simulation.pk %}">
+            {{ simulation.name }}
+        </a>
+        — {{ simulation.days }} дней
+    </p>
+{% empty %}
+    <p>Симуляции ещё не созданы.</p>
+{% endfor %}
 </div>
 {% endblock %}
